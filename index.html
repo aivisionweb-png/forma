@@ -760,7 +760,12 @@ nav{height:78px;padding:0 5vw;border-bottom:1px solid var(--line);background:#10
 .project-info h3{font:500 28px "Playfair Display",serif}.eyebrow{font:500 9px "DM Mono";letter-spacing:.18em;color:var(--gold)}
 .process{background:#0d0e0c}.process-card:hover{background:var(--gold);color:var(--black)}
 @media(max-width:800px){.hero{height:105vh;min-height:760px}.hero:before{left:0;right:0;height:44%}.hero-content{margin:0}.intro{grid-template-columns:1fr;gap:45px}.project-grid{grid-template-columns:1fr}.project:nth-child(2){margin-top:0}}
-</style></head>
+</style><style id="ks-visibility-fix">
+/* FINAL VISIBILITY FIX — content must never depend on a missing reveal observer */
+.reveal{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+@media(max-width:800px){.reveal{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
 
 <body>
 
