@@ -717,7 +717,23 @@ gap:15px;
 }
 
 </style>
-</head>
+<style id="ks-motion">
+:root{--ks-ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.ks-progress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#00e5ff,#c7ff3d,#ff6b35);z-index:99999;box-shadow:0 0 18px rgba(0,229,255,.55)}
+.ks-reveal{opacity:0;transform:translateY(45px) scale(.97);filter:blur(8px);transition:opacity .9s var(--ks-ease),transform .9s var(--ks-ease),filter .9s var(--ks-ease)}
+.ks-reveal.ks-show{opacity:1;transform:none;filter:none}
+.ks-tilt{transform-style:preserve-3d;will-change:transform;transition:transform .65s var(--ks-ease),box-shadow .65s var(--ks-ease);position:relative;overflow:hidden}
+.ks-tilt:after{content:"";position:absolute;inset:-80%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.18) 78%,transparent 86%);animation:ksSpin 7s linear infinite;pointer-events:none;opacity:.35}
+.ks-tilt:hover{box-shadow:0 30px 80px rgba(0,0,0,.22)}
+.ks-float{animation:ksFloat 5s ease-in-out infinite}
+.ks-magnetic{transition:transform .35s var(--ks-ease)}
+.ks-glow{transition:filter .5s var(--ks-ease)}
+.ks-glow:hover{filter:saturate(1.35) brightness(1.06)}
+@keyframes ksSpin{to{transform:rotate(360deg)}}@keyframes ksFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.ks-reveal,.ks-tilt,.ks-float{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+</style></head>
 
 <body>
 
@@ -997,243 +1013,3 @@ spaces designed with intention.
 
 </div>
 
-
-</div>
-
-</section>
-
-
-<section class="process" id="process">
-
-<div class="eyebrow">
-03 — OUR PROCESS
-</div>
-
-<h2>
-From idea<br>
-<em>to atmosphere.</em>
-</h2>
-
-
-<div class="process-grid">
-
-
-<div class="process-item reveal">
-
-<div class="process-number">
-01
-</div>
-
-<h3>Listen</h3>
-
-<p>
-Every project begins with understanding the people,
-place and purpose behind the space.
-</p>
-
-</div>
-
-
-<div class="process-item reveal">
-
-<div class="process-number">
-02
-</div>
-
-<h3>Shape</h3>
-
-<p>
-We develop the architecture through proportion,
-material, light and movement.
-</p>
-
-</div>
-
-
-<div class="process-item reveal">
-
-<div class="process-number">
-03
-</div>
-
-<h3>Refine</h3>
-
-<p>
-The final layer is in the details — furniture,
-textures, objects and atmosphere.
-</p>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<section class="statement">
-
-<div class="eyebrow">
-04 — DESIGN PHILOSOPHY
-</div>
-
-<h2>
-"Good spaces don't ask<br>
-for attention. They <em>earn it.</em>"
-</h2>
-
-</section>
-
-
-<section class="contact" id="contact">
-
-<div>
-
-<div class="eyebrow">
-05 — START A PROJECT
-</div>
-
-<h2>
-Let's create<br>
-<em>something lasting.</em>
-</h2>
-
-<a href="mailto:hello@forma.demo" class="line-link">
-hello@forma.demo →
-</a>
-
-</div>
-
-
-<div class="contact-details">
-
-<div>
-
-<strong>STUDIO</strong>
-
-14 Riverfront Road<br>
-Ahmedabad, Gujarat<br>
-India
-
-</div>
-
-
-<div>
-
-<strong>EMAIL</strong>
-
-hello@forma.demo<br>
-+91 90000 00000
-
-</div>
-
-
-<div>
-
-<strong>AVAILABILITY</strong>
-
-India<br>
-Selected international projects
-
-</div>
-
-
-<div>
-
-<strong>FOLLOW</strong>
-
-Instagram<br>
-Behance
-
-</div>
-
-</div>
-
-</section>
-
-
-<footer>
-
-<div class="footer-logo">
-FORMA<span>.</span>
-</div>
-
-<p>
-A fictional architecture and interior design studio concept
-created by <strong>AI VISION</strong> for portfolio demonstration.
-</p>
-
-<div class="footer-bottom">
-
-<span>
-© 2026 FORMA STUDIO
-</span>
-
-<span>
-WEB DESIGN · AI VISION
-</span>
-
-</div>
-
-</footer>
-
-
-<script>
-
-const toggle=document.querySelector(".menu-toggle");
-const mobile=document.querySelector(".mobile-menu");
-
-toggle.addEventListener("click",()=>{
-
-mobile.classList.toggle("open");
-
-toggle.textContent=
-mobile.classList.contains("open") ? "✕" : "☰";
-
-});
-
-
-document.querySelectorAll(".mobile-menu a").forEach(link=>{
-
-link.addEventListener("click",()=>{
-
-mobile.classList.remove("open");
-
-toggle.textContent="☰";
-
-});
-
-});
-
-
-const observer=new IntersectionObserver(
-
-(entries)=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("show");
-
-}
-
-});
-
-},
-
-{
-threshold:.12
-}
-
-);
-
-
-document.querySelectorAll(".reveal").forEach(el=>{
-observer.observe(el);
-});
-
-</script>
-
-</body>
-</html>
